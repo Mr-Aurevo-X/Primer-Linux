@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Primer
+Comment=Manage per-game launch options
+Exec=mraurevox-primer
+Icon=io.github.mraurevox.primer
+Terminal=false
+Type=Application
+Categories=Utility;Game;
+StartupNotify=true

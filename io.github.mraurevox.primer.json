@@ -1,0 +1,42 @@
+{
+  "app-id": "io.github.mraurevox.primer",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "49",
+  "sdk": "org.gnome.Sdk",
+  "command": "mraurevox-primer",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--filesystem=xdg-config/Mr-Aurevo-X:create",
+    "--filesystem=xdg-data/Steam",
+    "--filesystem=/run/media:ro",
+    "--filesystem=/mnt:ro",
+    "--filesystem=/media:ro",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "modules": [
+    {
+      "name": "primer",
+      "buildsystem": "simple",
+      "build-commands": [
+        "find . -type d -name __pycache__ -prune -exec rm -rf {} +",
+        "install -d ${FLATPAK_DEST}/share/primer ${FLATPAK_DEST}/share/suite_common",
+        "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/primer/",
+        "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
+        "install -Dm755 packaging/flatpak/mraurevox-primer.in ${FLATPAK_DEST}/bin/mraurevox-primer",
+        "install -Dm755 ../../infra/suite_common/packaging/mraurevox-host-run.in ${FLATPAK_DEST}/bin/mraurevox-host-run",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.primer.desktop",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.primer.metainfo.xml",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.primer.png"
+      ],
+      "sources": [
+        { "type": "dir", "path": "." },
+        { "type": "dir", "path": "../../infra/suite_common", "dest": "suite_common" }
+      ]
+    }
+  ]
+}
