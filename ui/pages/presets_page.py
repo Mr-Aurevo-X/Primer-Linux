@@ -104,5 +104,5 @@ class PresetsPage(Gtk.Box):
         try:
             config_path = apply_preset_to_steam(app_id)
             self._status.set_text(i18n.t("applied_steam", path=str(config_path)))
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, RuntimeError) as exc:
             self._status.set_text(str(exc))

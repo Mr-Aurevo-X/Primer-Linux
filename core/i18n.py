@@ -28,8 +28,8 @@ _STRINGS: dict[str, dict[str, str]] = {
     "saved": {"fr": "Préréglage enregistré pour {app_id}", "en": "Preset saved for {app_id}"},
     "apply_steam": {"fr": "Appliquer à Steam", "en": "Apply to Steam"},
     "applied_steam": {
-        "fr": "Options écrites dans {path} — redémarre Steam si besoin.",
-        "en": "Options written to {path} — restart Steam if needed.",
+        "fr": "Options écrites dans {path} (copie .bak conservée). Steam doit être fermé pendant l'écriture, sinon il l'écrase en quittant.",
+        "en": "Options written to {path} (.bak copy kept). Steam must be closed while writing, or it overwrites the file on exit.",
     },
     "refresh": {"fr": "Actualiser", "en": "Refresh"},
 }
