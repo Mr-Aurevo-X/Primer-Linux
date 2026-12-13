@@ -17,7 +17,7 @@ Dépôt autonome tiré de `apps/primer` du monorepo `linux-flatpak-suite` (branc
   `packaging/RELEASE_NOTES.md` : notes de la release en anglais.
 - App-id inchangé (`io.github.mraurevox.primer`), chemins de configuration inchangés
   (`~/.var/app/…/config/Mr-Aurevo-X/linux-flatpak-suite/primer/`) : les données existantes restent.
-- Réglages GitHub : aucun (dépôt pas encore créé). Rien n'a été poussé ni publié.
+- Publié le 2026-12-13 avec l'accord de l'utilisateur : dépôt public `Mr-Aurevo-X/Primer-Linux`, release `v1.2.0` (bundle Flatpak GNOME 51 uniquement). Aucun autre réglage GitHub modifié.
 
 ## Audit de la suite — Primer — options de lancement Proton, audio
 
