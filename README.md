@@ -1,5 +1,7 @@
 # Primer
 
+> **Beta** — this app is still in beta: expect bugs and changes. Please report issues.
+
 Proton launch options per game, without opening Steam's properties one game at a time.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Primer-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Primer-Linux/releases)
