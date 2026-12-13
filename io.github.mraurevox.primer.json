@@ -28,7 +28,7 @@
         "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/primer/",
         "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
         "install -Dm755 packaging/flatpak/mraurevox-primer.in ${FLATPAK_DEST}/bin/mraurevox-primer",
-        "install -Dm755 ../../infra/suite_common/packaging/mraurevox-host-run.in ${FLATPAK_DEST}/bin/mraurevox-host-run",
+        "install -Dm755 suite_common/packaging/mraurevox-host-run.in ${FLATPAK_DEST}/bin/mraurevox-host-run",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.primer.desktop",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.primer.metainfo.xml",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.primer.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.primer.png"
