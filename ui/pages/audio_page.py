@@ -51,7 +51,18 @@ class AudioPage(Gtk.Box):
         self._refresh(None)
 
     def _refresh(self, _btn: Gtk.Button | None) -> None:
-        self._sinks = audio_sinks()
+        # pactl runs on the host (flatpak-spawn, up to 8 s): never on the GTK main loop.
+        def thread_main() -> None:
+            try:
+                sinks = audio_sinks()
+            except Exception:  # noqa: BLE001
+                sinks = []
+            GLib.idle_add(self._apply_sinks, sinks)
+
+        threading.Thread(target=thread_main, daemon=True).start()
+
+    def _apply_sinks(self, sinks: list[str]) -> bool:
+        self._sinks = sinks
         model = Gtk.StringList()
         for sink in self._sinks:
             model.append(sink)
@@ -61,6 +72,7 @@ class AudioPage(Gtk.Box):
             idx = self._sinks.index(profile)
             self._sink_row.set_selected(idx)
             self._status.set_text(i18n.t("saved_profile", profile=profile))
+        return False
 
     def _current_sink(self) -> str | None:
         idx = self._sink_row.get_selected()
@@ -92,7 +104,7 @@ class AudioPage(Gtk.Box):
             if error:
                 self._status.set_text(error)
             else:
-                self._status.set_text(i18n.t("saved_profile", profile=sink))
+                self._status.set_text(i18n.t("sink_active", profile=sink))
 
         def thread_main() -> None:
             result = work()

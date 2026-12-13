@@ -32,6 +32,7 @@ _STRINGS: dict[str, dict[str, str]] = {
         "en": "Options written to {path} (.bak copy kept). Steam must be closed while writing, or it overwrites the file on exit.",
     },
     "refresh": {"fr": "Actualiser", "en": "Refresh"},
+    "sink_active": {"fr": "Sortie audio active : {profile}", "en": "Active audio output: {profile}"},
 }
 
 
