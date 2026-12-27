@@ -8,6 +8,10 @@ Proton launch options per game, without opening Steam's properties one game at a
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20%7C%20Flatpak-informational?style=flat-square)
 
+![Primer: main window](docs/screenshots/primer.png)
+
+*Main window. Example screenshot: all the data shown is made up, nothing in it is real.*
+
 ## Features
 
 - Saves launch options per game, with ready-made suggestions (GameMode, DXVK FPS HUD, WineD3D, esync/fsync off).
