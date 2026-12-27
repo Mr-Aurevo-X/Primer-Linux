@@ -1,5 +1,9 @@
 # Changelog — Primer
 
+## Unreleased
+
+- Saved presets and the audio profile are no longer lost after changing page or language.
+
 ## 1.2.0 — 2026-12-13
 
 First release from the standalone `Primer-Linux` repository.
